@@ -13,7 +13,7 @@ import AppFooter from './AppFooter';
 const today = getTehranToday();
 
 const faNumber = (value: number) =>
-  value.toLocaleString('fa-IR');
+  value.toLocaleString('fa');
 
 export default function Calendar() {
   const [year, setYear] = useState(today.jy);
@@ -65,26 +65,29 @@ export default function Calendar() {
           <div className="flex items-center justify-between border-b border-slate-800 px-5 py-5">
             <button
               onClick={goToPreviousMonth}
-              className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+              className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white flex items-center gap-2"
               aria-label="ماه قبل"
             >
               <FiChevronLeft size={22} />
+              <span>ماه قبل</span>
             </button>
 
-            <div className="text-center">
+            <div className="text-center flex gap-4 items-center">
+              <p className="text-xl text-slate-400">
+                {year}
+              </p>
               <h2 className="text-xl font-bold">
                 {persianMonths[month - 1]}
               </h2>
-              <p className="mt-1 text-sm text-slate-400">
-                {faNumber(year)}
-              </p>
+              
             </div>
 
             <button
               onClick={goToNextMonth}
-              className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+              className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white flex items-center gap-2"
               aria-label="ماه بعد"
             >
+              <span>ماه بعد</span>
               <FiChevronRight size={22} />
             </button>
           </div>
