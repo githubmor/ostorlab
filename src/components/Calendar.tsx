@@ -8,6 +8,7 @@ import {
   persianMonths,
   weekDays,
 } from '../utils/calendar';
+import AppFooter from './AppFooter';
 
 const today = getTehranToday();
 
@@ -185,6 +186,7 @@ export default function Calendar() {
           ))}
         </div>
       </div>
+      <AppFooter />
     </main>
   );
 }
