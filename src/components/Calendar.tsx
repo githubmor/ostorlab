@@ -52,11 +52,11 @@ export default function Calendar() {
           </div>
 
           <h1 className="text-3xl font-bold">
-            تقویم قمری
+            تقویم فاز های ماه
           </h1>
 
           <p className="mt-2 text-sm text-slate-400">
-            وضعیت ماه و فازهای قمری در تقویم شمسی
+            وضعیت ماه و فازها در تقویم شمسی
           </p>
         </header>
 
@@ -68,7 +68,7 @@ export default function Calendar() {
               className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
               aria-label="ماه قبل"
             >
-              <FiChevronRight size={22} />
+              <FiChevronLeft size={22} />
             </button>
 
             <div className="text-center">
@@ -85,7 +85,7 @@ export default function Calendar() {
               className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
               aria-label="ماه بعد"
             >
-              <FiChevronLeft size={22} />
+              <FiChevronRight size={22} />
             </button>
           </div>
 
