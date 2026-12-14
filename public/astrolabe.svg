@@ -1,0 +1,36 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer ring -->
+    <circle cx="32" cy="34" r="25"/>
+
+    <!-- Inner rings -->
+    <circle cx="32" cy="34" r="18"/>
+    <circle cx="32" cy="34" r="4"/>
+
+    <!-- Vertical axis -->
+    <path d="M32 9V59"/>
+
+    <!-- Horizontal axis -->
+    <path d="M7 34H57"/>
+
+    <!-- Diagonal alidade -->
+    <path d="M15 17L49 51"/>
+
+    <!-- Pointer -->
+    <path d="M32 34L43 17"/>
+
+    <!-- Top suspension ring -->
+    <path d="M27 5a5 5 0 0 1 10 0"/>
+    <path d="M32 9V5"/>
+
+    <!-- Markers -->
+    <path d="M32 13V17M32 51V55"/>
+    <path d="M11 34H15M49 34H53"/>
+    <path d="M18 20L21 23M43 45L46 48"/>
+  </g>
+
+  <!-- Central star -->
+  <path d="M43 13L44.8 17.2L49 19L44.8 20.8L43 25L41.2 20.8L37 19L41.2 17.2Z"
+        fill="currentColor"/>
+</svg>
