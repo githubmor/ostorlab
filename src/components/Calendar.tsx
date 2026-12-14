@@ -187,7 +187,7 @@ export default function Calendar() {
             </button>
 
             <span className="text-xs text-slate-500">
-              محاسبات بر اساس ساعت تهران
+              محاسبات بر اساس ساعت ایران
             </span>
           </div>
         </section>

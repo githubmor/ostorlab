@@ -93,7 +93,7 @@ export default function SkyDiagram({ snapshot }: Props) {
         viewBox={`0 0 ${W} ${HORIZON + (H - HORIZON) * 0.6}`}
         className="mx-auto mt-3 block w-full max-h-96 overflow-visible"
         role="img"
-        aria-label="نمودار نمادین موقعیت ماه و خورشید در آسمان تهران"
+        aria-label="نمودار نمادین موقعیت ماه و خورشید در آسمان ایران"
       >
         <defs>
           <linearGradient id="moon-sky-gradient" x1="0" y1="0" x2="0" y2="1">

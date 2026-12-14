@@ -213,17 +213,12 @@ export default function MoonObserver({
               <span>→</span>
               بازگشت به تقویم
             </Link>
-
-            <span className={`block text-[10px] font-semibold tracking-[2px] ${style.muted}`}>
-              ASTRONOMY / OBSERVER
-            </span>
-
             <h1 className="mt-2 text-xl font-extrabold">
               موقعیت ماه در آسمان
             </h1>
 
             <p className={`mt-2 text-xs leading-6 ${style.muted}`}>
-              تنظیم تاریخ و زمان رصد در آسمان تهران
+              تنظیم تاریخ و زمان رصد در آسمان ایران
             </p>
           </header>
 
@@ -289,7 +284,7 @@ export default function MoonObserver({
 
             <div className="mt-3 flex items-center justify-between text-xs">
               <span className={style.muted}>موقعیت</span>
-              <strong>تهران، ایران</strong>
+              <strong>ایران</strong>
             </div>
           </div>
         </aside>
