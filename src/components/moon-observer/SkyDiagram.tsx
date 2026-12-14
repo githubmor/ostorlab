@@ -22,9 +22,10 @@ function getPoint(azimuth: number, altitude: number) {
   };
 }
 
-function Moon({ phase, brightLimbAngle }: { phase: number; brightLimbAngle: number }) {
+function Moon({ phase, brightLimbAngle,isAboveHorizon }: { phase: number; brightLimbAngle: number,isAboveHorizon: boolean; }) {
   const r = 17;
-
+const moonColor = isAboveHorizon ? '#F5E9B5' : '#64748B';
+  const darkColor = isAboveHorizon ? '#64748B' : '#334155';
   const normalizedPhase = ((phase % 360) + 360) % 360;
   const illumination = (1 - Math.cos((normalizedPhase * Math.PI) / 180)) / 2;
 
@@ -42,25 +43,25 @@ function Moon({ phase, brightLimbAngle }: { phase: number; brightLimbAngle: numb
         </clipPath>
       </defs>
 
-      <circle r={r} fill="#64748b" />
+      <circle r={r} fill={darkColor} />
 
-      {illumination > 0.001 && (
-        <g clipPath={`url(#${id})`}>
-          <g transform={`rotate(${brightLimbAngle})`}>
-            <path
-              d={`
-                M 0 ${-r}
-                A ${r} ${r} 0 0 0 0 ${r}
-                A ${Math.abs(terminatorX)} ${r} 0 0 ${1 - innerSweep} 0 ${-r}
-                Z
-              `}
-              fill="#F5E9B5"
-            />
-          </g>
-        </g>
-      )}
+{illumination > 0.001 && (
+  <g clipPath={`url(#${id})`}>
+    <g transform={`rotate(${brightLimbAngle})`}>
+      <path
+        d={`
+          M 0 ${-r}
+          A ${r} ${r} 0 0 0 0 ${r}
+          A ${Math.abs(terminatorX)} ${r} 0 0 ${1 - innerSweep} 0 ${-r}
+          Z
+        `}
+        fill={moonColor}
+      />
+    </g>
+  </g>
+)}
 
-      <circle r={r} fill="none" stroke="#fff" strokeOpacity=".7" />
+<circle r={r} fill="none" stroke={isAboveHorizon ? '#fff' : '#CBD5E1'} strokeOpacity=".8" />
     </g>
   );
 }
@@ -135,7 +136,7 @@ export default function SkyDiagram({ snapshot }: Props) {
       <g transform={`translate(${moon.x} ${moon.y})`} opacity={snapshot.moon.isAboveHorizon ? 1 : 0.3}>
         <circle r="24" fill="#F5E9B5" opacity=".16" />
 
-        <Moon phase={snapshot.moonPhase} brightLimbAngle={brightLimbAngle} />
+        <Moon phase={snapshot.moonPhase} brightLimbAngle={brightLimbAngle}  isAboveHorizon={snapshot.moon.isAboveHorizon}/>
       </g>
 
       {/* Horizon */}
