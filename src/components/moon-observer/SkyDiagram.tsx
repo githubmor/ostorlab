@@ -5,23 +5,21 @@ type Props = {
 };
 
 const W = 720;
-const H = 390;
+const H = 560;
 const CX = W / 2;
 const HORIZON = 285;
 
-const RADIUS = 220;
+const RADIUS_X = 290;
+const RADIUS_Y = 220;
 
 function getPoint(azimuth: number, altitude: number) {
   const azimuthRad = (azimuth * Math.PI) / 180;
   const altitudeRad = (altitude * Math.PI) / 180;
 
-  // Horizontal position from azimuth
-  const x = CX + RADIUS * Math.sin(azimuthRad);
-
-  // Vertical position from altitude
-  const y = HORIZON - RADIUS * Math.sin(altitudeRad);
-
-  return { x, y };
+  return {
+    x: CX + RADIUS_X * Math.sin(azimuthRad) * Math.cos(altitudeRad),
+    y: HORIZON - RADIUS_Y * Math.sin(altitudeRad)
+  };
 }
 
 function Moon({ phase, brightLimbAngle }: { phase: number; brightLimbAngle: number }) {
@@ -106,8 +104,8 @@ export default function SkyDiagram({ snapshot }: Props) {
 
       {/* Visible sky trajectory */}
       <path
-        d={`M ${CX - RADIUS} ${HORIZON}
-    A ${RADIUS} ${RADIUS} 0 0 1 ${CX + RADIUS} ${HORIZON}`}
+        d={`M ${CX - RADIUS_X} ${HORIZON}
+             A ${RADIUS_X} ${RADIUS_Y} 0 0 1 ${CX + RADIUS_X} ${HORIZON}`}
         fill="none"
         stroke="#F5E9B5"
         strokeWidth="2"
@@ -117,14 +115,15 @@ export default function SkyDiagram({ snapshot }: Props) {
 
       {/* Below horizon trajectory */}
       <path
-        d={`M ${CX + RADIUS} ${HORIZON}
-    A ${RADIUS} ${RADIUS} 0 0 1 ${CX - RADIUS} ${HORIZON}`}
+        d={`M ${CX + RADIUS_X} ${HORIZON}
+            A ${RADIUS_X} ${RADIUS_Y} 0 0 1 ${CX - RADIUS_X} ${HORIZON}`}
         fill="none"
         stroke="#94A3B8"
         strokeWidth="2"
         strokeDasharray="4 7"
         opacity=".3"
       />
+
       {/* Sun */}
       <g transform={`translate(${sun.x} ${sun.y})`} opacity={snapshot.sun.isAboveHorizon ? 1 : 0.3}>
         <circle r="22" fill="#FBBF24" opacity=".2" />
