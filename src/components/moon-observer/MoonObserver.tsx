@@ -1,6 +1,5 @@
-
 import DatePickerRaw from 'react-multi-date-picker';
-import {  useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import DateObject from 'react-date-object';
 import persian from 'react-date-object/calendars/persian';
@@ -137,9 +136,6 @@ export default function MoonObserver({
     () => createDateFromRoute(initialDate),
   );
 
-  // هماهنگ‌سازی تاریخ با تغییر پارامتر URL
- 
-
   const selectedDate = useMemo(
     () => getTehranDate(currentDateTime),
     [currentDateTime],
@@ -198,70 +194,80 @@ export default function MoonObserver({
   return (
     <section
       dir="rtl"
-      className={`w-full min-h-[calc(100vh-2rem)] border border-white/10 p-3 transition-colors duration-500 sm:p-5 ${style.text}`}
+      className={`w-full min-h-[calc(100vh-1rem)] sm:min-h-[calc(100vh-2rem)] border border-white/10 p-2 sm:p-5 transition-colors duration-500 ${style.text}`}
       style={{ background: style.background }}
     >
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-2.5 sm:gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
 
         {/* Settings sidebar */}
-        <aside className={`order-2 flex flex-col gap-5 rounded-2xl border p-4 lg:order-1 ${style.card}`}>
-          <header>
-            <Link
-              to="/"
-              className={`mb-4 inline-flex items-center gap-2 text-xs font-semibold transition hover:opacity-70 ${style.muted}`}
-            >
-              <span>→</span>
-              بازگشت به تقویم
-            </Link>
-            <h1 className="mt-2 text-xl font-extrabold">
-              موقعیت ماه در آسمان
-            </h1>
+        <aside
+          className={`flex flex-col gap-3 sm:gap-5 rounded-xl sm:rounded-2xl border p-3 sm:p-4 ${style.card}`}
+        >
+          <header className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <Link
+                to="/"
+                className={`hidden sm:inline-flex mb-2 items-center gap-2 text-xs font-semibold transition hover:opacity-70 ${style.muted}`}
+              >
+                <span>→</span>
+                بازگشت به تقویم
+              </Link>
 
-            <p className={`mt-2 text-xs leading-6 ${style.muted}`}>
-              تنظیم تاریخ و زمان رصد در آسمان ایران
-            </p>
+              <h1 className="text-base sm:text-xl font-extrabold">
+                موقعیت ماه در آسمان
+              </h1>
+
+              <p className={`hidden sm:block mt-2 text-xs leading-6 ${style.muted}`}>
+                تنظیم تاریخ و زمان رصد در آسمان ایران
+              </p>
+            </div>
+
+            <span className="sm:hidden shrink-0 rounded-full bg-black/10 px-3 py-1 text-[11px] font-bold">
+              {statusText[snapshot.sky]}
+            </span>
           </header>
 
-          <div className="border-t border-current/10" />
+          <div className="hidden sm:block border-t border-current/10" />
 
-          {/* Date */}
-          <div>
-            <label className="mb-3 block text-sm font-bold">
-              تاریخ رصد
-            </label>
+          {/* Date and Now button */}
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
+            <div className="min-w-0">
+              <label className="hidden sm:block mb-3 text-sm font-bold">
+                تاریخ رصد
+              </label>
 
-            <DatePicker
-              value={selectedDate}
-              onChange={handleDateChange}
-              calendar={persian}
-              locale={persian_fa}
-              calendarPosition="bottom-right"
-              format="YYYY/MM/DD"
-              inputClass="!h-11 !w-full !rounded-xl !border !border-current/15 !bg-white/10 !px-3 !text-center !font-sans !text-current !outline-none"
-              containerClassName="w-full"
-            />
+              <DatePicker
+                value={selectedDate}
+                onChange={handleDateChange}
+                calendar={persian}
+                locale={persian_fa}
+                calendarPosition="bottom-right"
+                format="YYYY/MM/DD"
+                inputClass="!h-10 sm:!h-11 !w-full !rounded-xl !border !border-current/15 !bg-white/10 !px-2 sm:!px-3 !text-center !font-sans !text-sm !text-current !outline-none"
+                containerClassName="w-full"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={handleNow}
+              className="flex h-10 sm:h-11 items-center justify-center gap-1.5 rounded-xl bg-amber-400 px-3 sm:px-4 text-xs sm:text-sm font-bold text-slate-950 transition hover:bg-amber-300 active:scale-[.98]"
+            >
+              <span>◷</span>
+              اکنون
+            </button>
           </div>
 
-          {/* Now button */}
-          <button
-            type="button"
-            onClick={handleNow}
-            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-amber-300 active:scale-[.98]"
-          >
-            <span>◷</span>
-            اکنون
-          </button>
-
-          <div className="border-t border-current/10" />
+          <div className="hidden sm:block border-t border-current/10" />
 
           {/* Time */}
           <div>
-            <div className="mb-2 flex items-center justify-between">
-              <label className="text-sm font-bold">
+            <div className="mb-1 sm:mb-2 flex items-center justify-between">
+              <label className="text-xs sm:text-sm font-bold">
                 ساعت رصد
               </label>
 
-              <span className={`text-2xl font-extrabold tabular-nums ${style.text}`}>
+              <span className={`text-xl sm:text-2xl font-extrabold tabular-nums ${style.text}`}>
                 {formatTime(minutes)}
               </span>
             </div>
@@ -271,12 +277,13 @@ export default function MoonObserver({
               onChangeDelta={handleTimeDelta}
             />
 
-            <div className={`mt-2 rounded-lg bg-black/5 px-3 py-2 text-center text-[11px] ${style.muted}`}>
+            <div className={`hidden sm:block mt-2 rounded-lg bg-black/5 px-3 py-2 text-center text-[11px] ${style.muted}`}>
               {selectedDate.format('dddd، YYYY/MM/DD')}
             </div>
           </div>
 
-          <div className="mt-auto border-t border-current/10 pt-4">
+          {/* Additional information: desktop only */}
+          <div className="hidden sm:block mt-auto border-t border-current/10 pt-4">
             <div className="flex items-center justify-between text-xs">
               <span className={style.muted}>وضعیت آسمان</span>
               <strong>{statusText[snapshot.sky]}</strong>
@@ -290,8 +297,9 @@ export default function MoonObserver({
         </aside>
 
         {/* Main content */}
-        <main className="order-1 flex min-w-0 flex-col gap-4 lg:order-2">
-          <div className={`flex items-center justify-between gap-3 rounded-2xl border p-4 ${style.card}`}>
+        <main className="flex min-w-0 flex-col gap-2.5 sm:gap-4">
+          {/* Header: desktop only; date and sky status are already visible on mobile */}
+          <div className={`hidden sm:flex items-center justify-between gap-3 rounded-2xl border p-4 ${style.card}`}>
             <div>
               <h2 className="text-base font-bold">
                 نمای آسمان
@@ -308,42 +316,42 @@ export default function MoonObserver({
           </div>
 
           {/* Sky diagram */}
-          <div className={`flex min-h-80 flex-1 flex-col justify-center overflow-hidden rounded-2xl border p-2 sm:p-4 ${style.card}`}>
+          <div className={`flex min-h-[260px] sm:min-h-80 flex-1 flex-col justify-center overflow-hidden rounded-xl sm:rounded-2xl border p-1.5 sm:p-4 ${style.card}`}>
             <SkyDiagram snapshot={snapshot} />
 
-            <div className={`flex flex-wrap justify-center gap-x-6 gap-y-3 pt-3 text-[11px] ${style.muted}`}>
-              <span className="flex items-center gap-2">
-                <i className="size-2.5 rounded-full bg-amber-100" />
+            <div className={`flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 sm:gap-y-3 pt-2 sm:pt-3 text-[10px] sm:text-[11px] ${style.muted}`}>
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <i className="size-2 sm:size-2.5 rounded-full bg-amber-100" />
                 ماه
               </span>
 
-              <span className="flex items-center gap-2">
-                <i className="size-2.5 rounded-full bg-amber-400" />
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <i className="size-2 sm:size-2.5 rounded-full bg-amber-400" />
                 خورشید
               </span>
 
-              <span className="flex items-center gap-2">
-                <i className="h-0.5 w-5 border-t border-dashed border-current" />
+              <span className="flex items-center gap-1.5 sm:gap-2">
+                <i className="h-0.5 w-4 sm:w-5 border-t border-dashed border-current" />
                 مسیر فرضی حرکت
               </span>
             </div>
           </div>
 
           {/* Details */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <article className={`flex items-center gap-3 rounded-2xl border p-4 ${style.card}`}>
-              <span className="text-3xl text-amber-200">☾</span>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+            <article className={`flex min-w-0 items-center gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border p-2.5 sm:p-4 ${style.card}`}>
+              <span className="shrink-0 text-2xl sm:text-3xl text-amber-200">☾</span>
 
               <div className="min-w-0">
-                <span className={`text-[11px] ${style.muted}`}>
+                <span className={`text-[10px] sm:text-[11px] ${style.muted}`}>
                   موقعیت ماه
                 </span>
 
-                <strong className="my-1 block text-sm">
+                <strong className="my-0.5 block text-xs sm:text-sm">
                   {snapshot.moon.isAboveHorizon ? 'بالای افق' : 'زیر افق'}
                 </strong>
 
-                <small className={`block text-[10px] leading-5 ${style.muted}`}>
+                <small className={`block text-[9px] sm:text-[10px] leading-4 sm:leading-5 ${style.muted}`}>
                   آزیموت {formatDegree(snapshot.moon.azimuth)}
                   {' · '}
                   ارتفاع {formatDegree(snapshot.moon.altitude)}
@@ -351,37 +359,37 @@ export default function MoonObserver({
               </div>
             </article>
 
-            <article className={`flex items-center gap-3 rounded-2xl border p-4 ${style.card}`}>
-              <span className="text-3xl text-amber-200">◐</span>
+            <article className={`flex min-w-0 items-center gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border p-2.5 sm:p-4 ${style.card}`}>
+              <span className="shrink-0 text-2xl sm:text-3xl text-amber-200">◐</span>
 
               <div className="min-w-0">
-                <span className={`text-[11px] ${style.muted}`}>
+                <span className={`text-[10px] sm:text-[11px] ${style.muted}`}>
                   روشنایی ماه
                 </span>
 
-                <strong className="my-1 block text-sm">
+                <strong className="my-0.5 block text-xs sm:text-sm">
                   {faNumber(Math.round(snapshot.moonIllumination * 100))}٪
                 </strong>
 
-                <small className={`block text-[10px] ${style.muted}`}>
+                <small className={`block text-[9px] sm:text-[10px] ${style.muted}`}>
                   فاز {formatDegree(snapshot.moonPhase)}
                 </small>
               </div>
             </article>
 
-            <article className={`flex items-center gap-3 rounded-2xl border p-4 ${style.card}`}>
-              <span className="text-3xl text-amber-400">☀</span>
+            <article className={`col-span-2 sm:col-span-1 flex min-w-0 items-center gap-2 sm:gap-3 rounded-xl sm:rounded-2xl border p-2.5 sm:p-4 ${style.card}`}>
+              <span className="shrink-0 text-2xl sm:text-3xl text-amber-400">☀</span>
 
               <div className="min-w-0">
-                <span className={`text-[11px] ${style.muted}`}>
+                <span className={`text-[10px] sm:text-[11px] ${style.muted}`}>
                   موقعیت خورشید
                 </span>
 
-                <strong className="my-1 block text-sm">
+                <strong className="my-0.5 block text-xs sm:text-sm">
                   {snapshot.sun.isAboveHorizon ? 'بالای افق' : 'زیر افق'}
                 </strong>
 
-                <small className={`block text-[10px] leading-5 ${style.muted}`}>
+                <small className={`block text-[9px] sm:text-[10px] leading-4 sm:leading-5 ${style.muted}`}>
                   آزیموت {formatDegree(snapshot.sun.azimuth)}
                   {' · '}
                   ارتفاع {formatDegree(snapshot.sun.altitude)}
