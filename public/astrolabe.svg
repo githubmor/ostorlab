@@ -1,6 +1,6 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <g stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#D4A85C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
     <!-- Outer ring -->
     <circle cx="32" cy="34" r="25"/>
 
@@ -32,5 +32,5 @@
 
   <!-- Central star -->
   <path d="M43 13L44.8 17.2L49 19L44.8 20.8L43 25L41.2 20.8L37 19L41.2 17.2Z"
-        fill="currentColor"/>
+        fill="#D4A85C"/>
 </svg>
