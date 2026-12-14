@@ -1,6 +1,8 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FiChevronLeft, FiChevronRight, FiCalendar } from 'react-icons/fi';
+
 import { getMoonPhase } from '../utils/moon';
 import {
   getMonthDays,
@@ -8,6 +10,7 @@ import {
   persianMonths,
   weekDays,
 } from '../utils/calendar';
+
 import AppFooter from './AppFooter';
 
 const today = getTehranToday();
@@ -16,11 +19,12 @@ const faNumber = (value: number) =>
   value.toLocaleString('fa');
 
 export default function Calendar() {
+  const navigate = useNavigate();
+
   const [year, setYear] = useState(today.jy);
   const [month, setMonth] = useState(today.jm);
 
   const days = getMonthDays(year, month);
-
   const firstDay = days[0]?.weekday ?? 0;
 
   const goToPreviousMonth = () => {
@@ -41,6 +45,16 @@ export default function Calendar() {
     }
   };
 
+  const openMoonPosition = (day: number) => {
+    const date = [
+      year,
+      String(month).padStart(2, '0'),
+      String(day).padStart(2, '0'),
+    ].join('-');
+
+    navigate(`/moon-position/${date}`);
+  };
+
   return (
     <main className="min-h-screen bg-slate-950 px-4 py-10 text-slate-100">
       <div className="mx-auto max-w-4xl">
@@ -52,11 +66,15 @@ export default function Calendar() {
           </div>
 
           <h1 className="text-3xl font-bold">
-            تقویم فاز های ماه
+            تقویم فازهای ماه
           </h1>
 
           <p className="mt-2 text-sm text-slate-400">
             وضعیت ماه و فازها در تقویم شمسی
+          </p>
+
+          <p className="mt-2 text-xs text-indigo-400/80">
+            برای مشاهده موقعیت ماه در آسمان، روی یک روز دابل‌کلیک کنید.
           </p>
         </header>
 
@@ -65,26 +83,26 @@ export default function Calendar() {
           <div className="flex items-center justify-between border-b border-slate-800 px-5 py-5">
             <button
               onClick={goToPreviousMonth}
-              className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white flex items-center gap-2"
+              className="flex items-center gap-2 rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
               aria-label="ماه قبل"
             >
               <FiChevronLeft size={22} />
               <span>ماه قبل</span>
             </button>
 
-            <div className="text-center flex gap-4 items-center">
+            <div className="flex items-center gap-4 text-center">
               <p className="text-xl text-slate-400">
-                {year}
+                {faNumber(year)}
               </p>
+
               <h2 className="text-xl font-bold">
                 {persianMonths[month - 1]}
               </h2>
-              
             </div>
 
             <button
               onClick={goToNextMonth}
-              className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white flex items-center gap-2"
+              className="flex items-center gap-2 rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
               aria-label="ماه بعد"
             >
               <span>ماه بعد</span>
@@ -122,10 +140,13 @@ export default function Calendar() {
                 year === today.jy;
 
               return (
-                <div
+                <button
                   key={day.day}
-                  title={moon.name}
-                  className={`flex min-h-24 flex-col items-center justify-center gap-2 border-b border-l border-slate-800/70 p-2 transition sm:min-h-28 ${
+                  type="button"
+                  title={`${moon.name} - دابل‌کلیک برای مشاهده موقعیت ماه`}
+                  aria-label={`${faNumber(day.day)} - ${moon.name}`}
+                  onDoubleClick={() => openMoonPosition(day.day)}
+                  className={`flex min-h-24 w-full cursor-pointer select-none flex-col items-center justify-center gap-2 border-b border-l border-slate-800/70 p-2 transition sm:min-h-28 ${
                     isToday
                       ? 'bg-indigo-500/10'
                       : 'hover:bg-slate-800/70'
@@ -148,7 +169,7 @@ export default function Calendar() {
                   <span className="hidden text-[10px] text-slate-500 sm:block">
                     {moon.name}
                   </span>
-                </div>
+                </button>
               );
             })}
           </div>
@@ -189,6 +210,7 @@ export default function Calendar() {
           ))}
         </div>
       </div>
+
       <AppFooter />
     </main>
   );

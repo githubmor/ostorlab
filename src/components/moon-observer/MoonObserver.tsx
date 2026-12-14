@@ -1,6 +1,7 @@
 
 import DatePickerRaw from 'react-multi-date-picker';
-import { useMemo, useState } from 'react';
+import {  useMemo, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import DateObject from 'react-date-object';
 import persian from 'react-date-object/calendars/persian';
 import persian_fa from 'react-date-object/locales/persian_fa';
@@ -21,6 +22,10 @@ function unwrapCjsDefault<T>(mod: T | { default: T }): T {
 }
 
 const DatePicker = unwrapCjsDefault(DatePickerRaw);
+
+interface MoonObserverProps {
+  initialDate?: string;
+}
 
 const faNumber = (value: number) =>
   new Intl.NumberFormat('fa-IR').format(value);
@@ -60,6 +65,41 @@ const getTehranMinutes = (date: Date) => {
   return localDate.getUTCHours() * 60 + localDate.getUTCMinutes();
 };
 
+const getRouteDate = (date: DateObject) => {
+  const jalaliDate = date.convert(persian);
+
+  return [
+    jalaliDate.year,
+    String(jalaliDate.month.number).padStart(2, '0'),
+    String(jalaliDate.day).padStart(2, '0'),
+  ].join('-');
+};
+
+const createDateFromRoute = (
+  routeDate: string | undefined,
+  minutes = 12 * 60,
+) => {
+  if (!routeDate) return new Date();
+
+  const [year, month, day] = routeDate.split('-').map(Number);
+
+  const date = new DateObject({
+    year,
+    month,
+    day,
+    calendar: persian,
+    locale: persian_fa,
+  }).convert(gregorian);
+
+  return tehranDateToUTC(
+    date.year,
+    date.month.number,
+    date.day,
+    Math.floor(minutes / 60),
+    minutes % 60,
+  );
+};
+
 const skyStyles = {
   day: {
     background: 'linear-gradient(145deg, #dbeafe, #eff6ff)',
@@ -87,9 +127,18 @@ const statusText = {
   night: 'شب',
 };
 
-export default function MoonObserver() {
+export default function MoonObserver({
+  initialDate,
+}: MoonObserverProps) {
+  const navigate = useNavigate();
+
   // زمان واحد و پیوسته؛ مستقل از منطقه زمانی سیستم کاربر
-  const [currentDateTime, setCurrentDateTime] = useState(() => new Date());
+  const [currentDateTime, setCurrentDateTime] = useState(
+    () => createDateFromRoute(initialDate),
+  );
+
+  // هماهنگ‌سازی تاریخ با تغییر پارامتر URL
+ 
 
   const selectedDate = useMemo(
     () => getTehranDate(currentDateTime),
@@ -113,14 +162,19 @@ export default function MoonObserver() {
 
     const date = value.convert(gregorian);
 
-    setCurrentDateTime(
-      tehranDateToUTC(
-        date.year,
-        date.month.number,
-        date.day,
-        Math.floor(minutes / 60),
-        minutes % 60,
-      ),
+    const nextDateTime = tehranDateToUTC(
+      date.year,
+      date.month.number,
+      date.day,
+      Math.floor(minutes / 60),
+      minutes % 60,
+    );
+
+    setCurrentDateTime(nextDateTime);
+
+    navigate(
+      `/moon-position/${getRouteDate(getTehranDate(nextDateTime))}`,
+      { replace: true },
     );
   };
 
@@ -131,7 +185,14 @@ export default function MoonObserver() {
   };
 
   const handleNow = () => {
-    setCurrentDateTime(new Date());
+    const now = new Date();
+
+    setCurrentDateTime(now);
+
+    navigate(
+      `/moon-position/${getRouteDate(getTehranDate(now))}`,
+      { replace: true },
+    );
   };
 
   return (
@@ -145,7 +206,15 @@ export default function MoonObserver() {
         {/* Settings sidebar */}
         <aside className={`order-2 flex flex-col gap-5 rounded-2xl border p-4 lg:order-1 ${style.card}`}>
           <header>
-            <span className={`text-[10px] font-semibold tracking-[2px] ${style.muted}`}>
+            <Link
+              to="/"
+              className={`mb-4 inline-flex items-center gap-2 text-xs font-semibold transition hover:opacity-70 ${style.muted}`}
+            >
+              <span>→</span>
+              بازگشت به تقویم
+            </Link>
+
+            <span className={`block text-[10px] font-semibold tracking-[2px] ${style.muted}`}>
               ASTRONOMY / OBSERVER
             </span>
 
@@ -232,6 +301,7 @@ export default function MoonObserver() {
               <h2 className="text-base font-bold">
                 نمای آسمان
               </h2>
+
               <p className={`mt-1 text-xs ${style.muted}`}>
                 {selectedDate.format('dddd، YYYY/MM/DD')} · ساعت {formatTime(minutes)}
               </p>
