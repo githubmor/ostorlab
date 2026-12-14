@@ -316,7 +316,7 @@ export default function MoonObserver({
           </div>
 
           {/* Sky diagram */}
-          <div className={`flex min-h-[260px] sm:min-h-80 flex-1 flex-col justify-center overflow-hidden rounded-xl sm:rounded-2xl border p-1.5 sm:p-4 ${style.card}`}>
+          <div className={`flex min-h-65 sm:min-h-80 flex-1 flex-col justify-center overflow-hidden rounded-xl sm:rounded-2xl border p-1.5 sm:p-4 ${style.card}`}>
             <SkyDiagram snapshot={snapshot} />
 
             <div className={`flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-2 sm:gap-y-3 pt-2 sm:pt-3 text-[10px] sm:text-[11px] ${style.muted}`}>
