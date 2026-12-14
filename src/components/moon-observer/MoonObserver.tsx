@@ -102,10 +102,10 @@ const createDateFromRoute = (
 
 const skyStyles = {
   day: {
-    background: 'linear-gradient(145deg, #dbeafe, #eff6ff)',
-    text: 'text-blue-950',
-    muted: 'text-blue-800/70',
-    card: 'bg-white/45 border-blue-900/10',
+    background: 'linear-gradient(145deg, #b8cce3, #d2deeb)',
+    text: 'text-slate-900',
+    muted: 'text-slate-700/75',
+    card: 'bg-white/35 border-slate-800/10',
   },
   twilight: {
     background: 'linear-gradient(145deg, #78350f, #334155)',
@@ -198,7 +198,7 @@ export default function MoonObserver({
   return (
     <section
       dir="rtl"
-      className={`w-full min-h-[calc(100vh-2rem)] rounded-3xl border border-white/10 p-3 transition-colors duration-500 sm:p-5 ${style.text}`}
+      className={`w-full min-h-[calc(100vh-2rem)] border border-white/10 p-3 transition-colors duration-500 sm:p-5 ${style.text}`}
       style={{ background: style.background }}
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">

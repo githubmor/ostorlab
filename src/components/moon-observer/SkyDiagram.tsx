@@ -79,9 +79,9 @@ export default function SkyDiagram({ snapshot }: Props) {
   const brightLimbAngle = getBrightLimbAngle(moon, sun) + 180;
 
   return (
-    <svg
-      viewBox={`0 0 ${W} ${H}`}
-      className="mx-auto mt-3 block w-full max-h-97.5 overflow-visible"
+    <div className="w-full h-full overflow-hidden"><svg
+      viewBox={`0 0 ${W} ${HORIZON + (H - HORIZON) * 0.6}`}
+      className="mx-auto mt-3 block w-full max-h-96 overflow-visible"
       role="img"
       aria-label="نمودار نمادین موقعیت ماه و خورشید در آسمان تهران"
     >
@@ -166,7 +166,7 @@ export default function SkyDiagram({ snapshot }: Props) {
           غرب
         </text>
       </g>
-    </svg>
+    </svg></div>
   );
 }
 
