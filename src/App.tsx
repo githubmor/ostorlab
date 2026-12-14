@@ -23,7 +23,7 @@ function MoonPositionRoute() {
 
 function App() {
   return (
-    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+    <BrowserRouter>
       <Routes>
         <Route path="/" element={<Calendar />} />
         <Route
