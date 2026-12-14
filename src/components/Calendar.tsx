@@ -86,7 +86,7 @@ export default function Calendar() {
               className="flex items-center gap-2 rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
               aria-label="ماه قبل"
             >
-              <FiChevronLeft size={22} />
+              <FiChevronRight size={22} />
               <span>ماه قبل</span>
             </button>
 
@@ -106,7 +106,7 @@ export default function Calendar() {
               aria-label="ماه بعد"
             >
               <span>ماه بعد</span>
-              <FiChevronRight size={22} />
+              <FiChevronLeft size={22} />
             </button>
           </div>
 
