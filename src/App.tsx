@@ -4,6 +4,7 @@ import { isValidJalaaliDate } from 'jalaali-js';
 
 import Calendar from './components/Calendar';
 import MoonObserver from './components/moon-observer/MoonObserver';
+import EclipsesPage from './components/EclipsesPage';
 
 function MoonPositionRoute() {
   const { date } = useParams<{ date: string }>();
@@ -32,6 +33,7 @@ function App() {
         />
         <Route path="/moon-position" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="/eclipses" element={<EclipsesPage />} />
       </Routes>
     </BrowserRouter>
   );
