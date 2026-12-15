@@ -1,4 +1,3 @@
-
 import { useRef, type PointerEvent } from 'react';
 
 type Props = {
@@ -23,10 +22,7 @@ function getShortestAngle(delta: number) {
   return ((delta + 540) % 360) - 180;
 }
 
-export default function RotaryTimePicker({
-  minutes,
-  onChangeDelta,
-}: Props) {
+export default function RotaryTimePicker({ minutes, onChangeDelta }: Props) {
   const previousAngle = useRef<number | null>(null);
   const remainder = useRef(0);
 
@@ -117,7 +113,7 @@ export default function RotaryTimePicker({
           { label: '۰۰', x: CENTER, y: 22 },
           { label: '۰۶', x: SIZE - 20, y: CENTER + 5 },
           { label: '۱۲', x: CENTER, y: SIZE - 8 },
-          { label: '۱۸', x: 20, y: CENTER + 5 },
+          { label: '۱۸', x: 20, y: CENTER + 5 }
         ].map((item) => (
           <text
             key={item.label}
@@ -132,35 +128,14 @@ export default function RotaryTimePicker({
           </text>
         ))}
 
-        <circle
-          cx={CENTER}
-          cy={CENTER}
-          r="48"
-          fill="currentColor"
-          fillOpacity=".06"
-        />
+        <circle cx={CENTER} cy={CENTER} r="48" fill="currentColor" fillOpacity=".06" />
 
-        <circle
-          cx={knobX}
-          cy={knobY}
-          r="10"
-          fill="#FBBF24"
-          stroke="white"
-          strokeWidth="3"
-        />
+        <circle cx={knobX} cy={knobY} r="10" fill="#FBBF24" stroke="white" strokeWidth="3" />
 
-        <circle
-          cx={CENTER}
-          cy={CENTER}
-          r="4"
-          fill="currentColor"
-          opacity=".5"
-        />
+        <circle cx={CENTER} cy={CENTER} r="4" fill="currentColor" opacity=".5" />
       </svg>
 
-      <span className="text-[10px] opacity-60">
-        برای جلو یا عقب بردن زمان، چرخنده را بکشید
-      </span>
+      <span className="text-[10px] opacity-60">برای جلو یا عقب بردن زمان، چرخنده را بکشید</span>
     </div>
   );
 }

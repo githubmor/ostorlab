@@ -1,19 +1,6 @@
+import { toGregorian, toJalaali, jalaaliMonthLength } from 'jalaali-js';
 
-import {
-  toGregorian,
-  toJalaali,
-  jalaaliMonthLength,
-} from 'jalaali-js';
-
-export const weekDays = [
-  'شنبه',
-  'یکشنبه',
-  'دوشنبه',
-  'سه‌شنبه',
-  'چهارشنبه',
-  'پنجشنبه',
-  'جمعه',
-];
+export const weekDays = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
 
 export const persianMonths = [
   'فروردین',
@@ -27,7 +14,7 @@ export const persianMonths = [
   'آذر',
   'دی',
   'بهمن',
-  'اسفند',
+  'اسفند'
 ];
 
 export function getTehranToday() {
@@ -35,11 +22,10 @@ export function getTehranToday() {
     timeZone: 'Asia/Tehran',
     year: 'numeric',
     month: 'numeric',
-    day: 'numeric',
+    day: 'numeric'
   }).formatToParts(new Date());
 
-  const get = (type: string) =>
-    Number(parts.find((p) => p.type === type)?.value);
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value);
 
   return toJalaali(get('year'), get('month'), get('day'));
 }
@@ -59,7 +45,7 @@ export function getMonthDays(year: number, month: number) {
       gy,
       gm,
       gd,
-      weekday,
+      weekday
     };
   });
 }

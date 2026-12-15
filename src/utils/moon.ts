@@ -1,4 +1,3 @@
-
 import * as SunCalc from 'suncalc';
 
 export const moonPhases = [
@@ -9,14 +8,12 @@ export const moonPhases = [
   { name: 'ماه کامل', icon: '🌕' },
   { name: 'کوژ کاهنده', icon: '🌖' },
   { name: 'تربیع آخر', icon: '🌗' },
-  { name: 'هلال کاهنده', icon: '🌘' },
+  { name: 'هلال کاهنده', icon: '🌘' }
 ];
 
 export function getMoonPhase(year: number, month: number, day: number) {
   // Convert Tehran noon (UTC+03:30) to UTC.
-  const date = new Date(
-    Date.UTC(year, month - 1, day, 8, 30)
-  );
+  const date = new Date(Date.UTC(year, month - 1, day, 8, 30));
 
   const illumination = SunCalc.getMoonIllumination(date);
 
@@ -26,6 +23,6 @@ export function getMoonPhase(year: number, month: number, day: number) {
     ...moonPhases[index],
     fraction: illumination.fraction,
     phase: illumination.phase,
-    waxing: illumination.waxing,
+    waxing: illumination.waxing
   };
 }
